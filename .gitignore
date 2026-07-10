@@ -1,0 +1,14 @@
+# OS Files
+.DS_Store
+Thumbs.db
+
+# User specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Database connection profiles or credentials (in case they get created)
+*.local.config
+secrets/
+credentials.txt
