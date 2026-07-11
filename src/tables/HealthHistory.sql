@@ -9,6 +9,11 @@ GO
 --              Stores metrics across all monitoring modules (defragmentation, disk space, 
 --              deadlocks, transaction logs) to support trends, reporting, and anomaly detection.
 --
+-- Purpose:     Serves as a historical storage table for tracking monitoring alerts and telemetry snapshots.
+-- Inputs:      None (Self-contained historical schema).
+-- Outputs:     Persistent historical records.
+-- Dependencies: None.
+--
 -- Optimization: Uses a clustered index on CollectedAt to optimize time-series queries 
 --               and sequential inserts, leaving the Primary Key as a non-clustered index.
 --

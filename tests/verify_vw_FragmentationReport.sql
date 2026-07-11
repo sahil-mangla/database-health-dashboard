@@ -6,6 +6,12 @@
 --              loads data, queries the view, changes the threshold, and queries again
 --              to prove dynamic thresholds work correctly.
 --              Also executes sp_CollectHealthSnapshot to verify database telemetry collection.
+--
+-- Purpose:     Validates the end-to-end integration and dynamic thresholds of the fragmentation monitor.
+-- Inputs:      None (Self-contained execution script).
+-- Outputs:     Messages and query output tables proving view responsiveness.
+-- Dependencies: dbo.HealthConfig, dbo.HealthHistory, dbo.vw_FragmentationReport, 
+--               dbo.sp_CollectHealthSnapshot.
 -- =======================================================================================
 
 -- 1. Deploy Table and Trigger

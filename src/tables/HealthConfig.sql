@@ -8,6 +8,12 @@ GO
 -- Description: Centralized configuration table storing thresholds, limits, and settings
 --              for the Database Health Dashboard monitoring modules.
 --
+-- Purpose:     Provides a dynamic configuration lookup table for defining warning and
+--              critical thresholds, page count filters, and deadlock monitoring targets.
+-- Inputs:      None (Self-contained lookup table).
+-- Outputs:     A lookup schema for configurations.
+-- Dependencies: None.
+--
 -- Compatibility: SQL Server 2016 (13.x) and later.
 -- =======================================================================================
 

@@ -8,6 +8,12 @@ GO
 -- Description: Ingests current index fragmentation metrics from dbo.vw_FragmentationReport 
 --              into dbo.HealthHistory inside an isolated transaction with TRY...CATCH handling.
 --
+-- Purpose:     Executes automated data ingestion of fragmentation telemetry snapshots in a safe transaction.
+-- Inputs:      None (Queries local views).
+-- Outputs:     Tabular execution metadata recordset containing Success (BIT), RowsInserted (INT),
+--              ExecutionTimeMs (INT), and ExecutionMessage (NVARCHAR).
+-- Dependencies: dbo.vw_FragmentationReport, dbo.HealthConfig, dbo.HealthHistory.
+--
 -- Note on Naming: The 'sp_' prefix is used to match project specifications. In production, 
 --                 avoid 'sp_' prefix for user-defined procedures to prevent master database 
 --                 search overhead.

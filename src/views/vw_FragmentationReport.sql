@@ -8,10 +8,12 @@ GO
 -- Description: Monitoring view that reports on index fragmentation across the database.
 --              Serves as a module for the Database Health Dashboard.
 --
--- Configurations: Pulls thresholds dynamically from dbo.HealthConfig:
---              - WarningFragmentationThreshold (Default: 10.0%)
---              - FragmentationThreshold (Default: 30.0%)
---              - MinimumPageCount (Default: 1000 pages)
+-- Purpose:     Identifies index fragmentation anomalies dynamically based on configuration thresholds.
+-- Inputs:      dbo.HealthConfig (keys: FragmentationThreshold, WarningFragmentationThreshold, MinimumPageCount).
+-- Outputs:     Tabular index health dataset containing DatabaseName, SchemaName, TableName, 
+--              IndexName, IndexType, FragmentationPercent, PageCount, Severity, Recommendation, 
+--              GeneratedCommand, CollectedAt.
+-- Dependencies: sys.dm_db_index_physical_stats, sys.tables, sys.schemas, sys.indexes, dbo.HealthConfig.
 --
 -- Filters:     - Excludes heaps (index_id = 0)
 --              - Excludes disabled indexes

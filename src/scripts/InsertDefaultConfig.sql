@@ -4,6 +4,11 @@
 -- Description: Idempotent data seeding script for dbo.HealthConfig table.
 --              Inserts or updates the default thresholds for the monitoring engine.
 --
+-- Purpose:     Seeds baseline monitoring configurations (defragmentation, disk space, and deadlocks).
+-- Inputs:      None (Self-contained execution script).
+-- Outputs:     Upserted rows inside dbo.HealthConfig.
+-- Dependencies: dbo.HealthConfig table.
+--
 -- Compatibility: SQL Server 2016 (13.x) and later.
 -- =======================================================================================
 
@@ -32,6 +37,21 @@ USING (
         N'LogUsageThreshold', 
         N'80', 
         N'Transaction log usage percent threshold above which log size alerts trigger.'
+    ),
+    (
+        N'StorageWarningThresholdPercent', 
+        N'80', 
+        N'Warning database data file space usage percentage. Values greater than or equal to this (and below Critical) are flagged as Warning.'
+    ),
+    (
+        N'StorageCriticalThresholdPercent', 
+        N'90', 
+        N'Critical database data file space usage percentage. Values greater than or equal to this are flagged as Critical.'
+    ),
+    (
+        N'LogCriticalThresholdPercent', 
+        N'90', 
+        N'Critical database log file space usage percentage. Values greater than or equal to this are flagged as Critical.'
     ),
     (
         N'DeadlockThreshold', 
